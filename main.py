@@ -13,10 +13,18 @@ JOKE = (
 )
 
 
+def single_line(text):
+    """Guarantee single-line output: reject any embedded newline."""
+    line = text.strip()
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry must be a single line")
+    return line
+
+
 def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(JOKE)
+        f.write(single_line(JOKE))
 
 
 if __name__ == "__main__":
